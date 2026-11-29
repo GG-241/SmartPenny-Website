@@ -1,0 +1,50 @@
+{
+  "updated": "2026-11-29",
+  "notice": "What we are working on, in plain words. Newest first.",
+  "posts": [
+    {
+      "date": "2026-11-29",
+      "tag": "Sharing",
+      "title": "Shared expenses now have clear rules",
+      "summary": "A group ledger is only useful if everyone can trust the numbers. We tightened who can change what — and made it visible.",
+      "points": [
+        "Only the person who paid for a shared expense can change or delete it. Everyone else can mark their own share settled, and nothing more.",
+        "If someone else paid, deleting the expense removes it from your own log only; their expense and your share stay.",
+        "Groups you were added to now appear on the Groups page with Join and Decline. The person who invited you, the group owner and its admins are told your answer."
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "tag": "Reliability",
+      "title": "Quiet fixes, found by you",
+      "summary": "Most of this month was spent chasing small failures that only show up on a real phone, after a real night asleep.",
+      "points": [
+        "Invite and message notifications register again on the first launch after an update, even when the app had been closed overnight.",
+        "Sharing a report or any file no longer fails on iPad and iOS 26.",
+        "The app used to relabel thousands of group entries at every launch before it could sync. That work is gone, so launches and syncs are quicker."
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "tag": "Privacy",
+      "title": "Privacy work you will not see",
+      "summary": "The best privacy work is invisible. These changes are about what leaves your phone, and who can read it.",
+      "points": [
+        "Google Drive backups are encrypted with your sync key. Without the key, the file is unreadable — including to Google.",
+        "A shared split, settlement or invite now says whether the sender's key matches the account it names. If it cannot be checked, you are told before acting on it.",
+        "Deleting an account now also removes that person's sharing ID from the groups they were part of."
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "tag": "Tester builds",
+      "title": "Every platform, one build number",
+      "summary": "Lucky Penny is built for phones and desktops from the same code, and testers now get the same version everywhere.",
+      "points": [
+        "iPhone and iPad builds go to TestFlight as soon as Apple finishes processing them.",
+        "macOS testers download a DMG; Windows testers download a Setup.exe from the same release page. Installing a newer build keeps your data.",
+        "The Linux AppImage returns once the build machine's emulation is set up; the release notes say when."
+      ]
+    }
+  ]
+}

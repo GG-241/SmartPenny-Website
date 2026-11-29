@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What we're up to — Lucky Penny</title>
+  <meta name="description" content="What is happening behind the scenes at Lucky Penny: sharing rules, reliability fixes, privacy work and tester builds, in plain words." />
+  <link rel="canonical" href="https://gg-241.github.io/SmartPenny-Website/updates.html" />
+  <meta property="og:title" content="What we're up to — Lucky Penny" />
+  <meta property="og:description" content="The work behind the app: sharing rules, reliability fixes, privacy work and tester builds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://gg-241.github.io/SmartPenny-Website/assets/img/og-image.jpg" />
+  <link rel="icon" type="image/png" href="assets/img/lucky-penny-icon.png" />
+  <link rel="apple-touch-icon" href="assets/img/lucky-penny-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1rem, 5vw, 3rem);
+      height: 64px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-gem { width: 34px; height: 34px; border-radius: 8px; object-fit: contain; }
+    .nav-logo span { font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    .nav-back {
+      color: var(--muted); text-decoration: none; font-size: .875rem;
+      font-weight: 500; display: flex; align-items: center; gap: .4rem;
+    }
+    .nav-back:hover { color: var(--text); }
+
+    .page-hero {
+      padding: clamp(3rem, 8vw, 5rem) clamp(1rem, 6vw, 3rem) 2.5rem;
+      text-align: center;
+      background: var(--hero-glow);
+      border-bottom: 1px solid var(--border);
+    }
+    .page-hero .label {
+      font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent-text); margin-bottom: .75rem;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+      letter-spacing: -.03em; margin-bottom: .75rem;
+    }
+    .page-hero p { color: var(--muted); max-width: 620px; margin: 0 auto; }
+
+    .content-wrap {
+      max-width: 820px; margin: 0 auto;
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 5vw, 2rem) 4rem;
+    }
+
+    .update {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: clamp(1.1rem, 3vw, 1.6rem);
+      margin-bottom: 1.25rem;
+    }
+    .update-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+      margin-bottom: .4rem;
+    }
+    .update-tag {
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent-text);
+      border: 1px solid rgb(var(--accent-primary-rgb) / .35);
+      border-radius: 999px; padding: .1rem .55rem;
+      background: rgb(var(--accent-primary-rgb) / .08);
+    }
+    .update-date { color: var(--muted); font-size: .8rem; }
+    .update h2 {
+      font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+      font-weight: 700; letter-spacing: -.01em; margin-bottom: .35rem;
+    }
+    .update p { color: var(--text); margin-bottom: .7rem; }
+    .update ul { margin: 0 0 .2rem 0; padding-left: 1.1rem; }
+    .update li { color: var(--text); margin-bottom: .45rem; }
+    .update li::marker { color: var(--accent-text); }
+
+    .feed-status { color: var(--muted); font-size: .85rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem clamp(1rem, 5vw, 3rem);
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      align-items: center; justify-content: space-between;
+      background: var(--bg);
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .85rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: .85rem; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img class="logo-gem" src="assets/img/lucky-penny-icon.png" alt="Lucky Penny logo" />
+    <span>Lucky Penny</span>
+  </a>
+  <a class="nav-back" href="index.html">← Back to home</a>
+</nav>
+
+<div class="page-hero">
+  <p class="label">What we're up to</p>
+  <h1>Behind the scenes</h1>
+  <p>Notes on what we are building, fixing and hardening — written in plain words, without release jargon.</p>
+</div>
+
+<div class="content-wrap">
+  <noscript>
+    <div class="update">
+      <h2>This page needs JavaScript to list the notes</h2>
+      <p class="feed-status">You can read the same notes as a plain data file:
+        <a href="updates.json">updates.json</a>.</p>
+    </div>
+  </noscript>
+  <div id="feed" aria-live="polite"></div>
+  <p class="feed-status" id="status" hidden>Reading the latest notes…</p>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <img class="logo-gem" src="assets/img/lucky-penny-icon.png" alt="Lucky Penny logo" width="28" height="28" style="width:28px;height:28px;" />
+    <span>© 2026 Lucky Penny · All Rights Reserved</span>
+  </div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="updates.html" aria-current="page">What's new</a>
+    <a href="support.html">Support</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="delete-account.html">Delete account</a>
+  </div>
+</footer>
+
+<script>
+  // Posts live in updates.json. To publish one, add an object there — no HTML
+  // and no code changes on this page. Fields: date (YYYY-MM-DD), tag, title,
+  // summary, points[] (optional).
+  (function () {
+    var feed = document.getElementById('feed');
+    var status = document.getElementById('status');
+    status.hidden = false;
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    }
+
+    function render(posts) {
+      feed.textContent = '';
+      posts
+        .slice()
+        .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })
+        .forEach(function (p) {
+          var card = el('article', 'update');
+
+          var meta = el('div', 'update-meta');
+          if (p.tag) meta.appendChild(el('span', 'update-tag', p.tag));
+          var when = new Date(p.date + 'T12:00:00Z');
+          var label = isNaN(when.getTime())
+            ? String(p.date || '')
+            : when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+          meta.appendChild(el('span', 'update-date', label));
+          card.appendChild(meta);
+
+          card.appendChild(el('h2', null, p.title || ''));
+          if (p.summary) card.appendChild(el('p', null, p.summary));
+          if (Array.isArray(p.points) && p.points.length) {
+            var ul = el('ul');
+            p.points.forEach(function (point) { ul.appendChild(el('li', null, point)); });
+            card.appendChild(ul);
+          }
+          feed.appendChild(card);
+        });
+    }
+
+    fetch('updates.json', { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        status.hidden = true;
+        render(Array.isArray(data.posts) ? data.posts : []);
+      })
+      .catch(function () {
+        status.hidden = false;
+        status.textContent = 'The notes could not be read right now. You can open updates.json directly.';
+      });
+  })();
+</script>
+</body>
+</html>
