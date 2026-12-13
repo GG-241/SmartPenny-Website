@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    The page behind the app's QR codes and shared links (app BUG-350):
+    https://gg-241.github.io/SmartPenny-Website/c/#z=<compressed payload>
+    (or #p=<id>.<i>.<n>.<piece> for one of several codes shown in turn).
+
+    PRIVACY: the payload holds names and amounts. It sits after '#', which a
+    browser never sends to a server, and this page must never send it either:
+    no analytics (unlike the other pages), no third-party anything. The
+    Content-Security-Policy below enforces that: no script but this one, no
+    request but this site's own stylesheet and icon. The address bar is
+    cleared of the payload as soon as it is read.
+
+    With the app installed, iOS and Android open the app instead of this page
+    (Universal Links / App Links: the .well-known files of the
+    GG-241.github.io repo). This page is the fallback.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>A Lucky Penny code</title>
+  <link rel="icon" type="image/png" href="../assets/img/lucky-penny-icon.png" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      margin: 0 auto 1.25rem;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .share-id {
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+      word-break: break-all;
+      user-select: all;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #0f1115;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-store {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .store-icon { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+    .btn-store { padding-inline: 1rem; }
+    .store-label { white-space: nowrap; }
+
+    .btn-store.is-soon,
+    .btn-store.is-soon:hover {
+      cursor: default;
+      opacity: .6;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 1.25rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .divider::before { margin-right: 0.75rem; }
+    .divider::after { margin-left: 0.75rem; }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .hint code {
+      background: var(--surface-2);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .name-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .hidden { display: none; }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --surface-2: #f0ede6;
+        --surface-3: #e6e3db;
+        --text: #1a1a1a;
+        --text-muted: #6b7280;
+        --border: #d4d0c8;
+        --accent-primary: #9e8344;
+        --accent-primary-hover: #b8974f;
+        --accent-success: #2e6a57;
+        --accent-success-soft: #e6f5f0;
+        --accent-danger: #a35c5c;
+        --accent-neutral: #7c8798;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="../assets/img/lucky-penny-icon.png" alt="Lucky Penny" class="logo" />
+    <h1 id="heading">A Lucky Penny code</h1>
+    <p class="subtitle" id="subtitle">
+      Someone shared a group invite, an expense or a settlement with you.
+      It opens in the Lucky Penny app. Nothing on this page is sent anywhere.
+    </p>
+
+    <a id="open-btn" href="#" class="btn btn-primary hidden">Open in Lucky Penny</a>
+    <button id="copy-btn" type="button" class="btn btn-secondary hidden">Copy code</button>
+    <p class="hint hidden" id="copied">Copied. After installing, open Lucky Penny, go to Scan and tap Paste a code.</p>
+
+    <div class="divider" id="divider">or download</div>
+    <a id="ios-btn" class="btn btn-store is-soon" aria-disabled="true"
+       data-href="https://apps.apple.com/app/id6822307815">
+      <span class="store-label" data-live="Download on the App Store">App Store · coming soon</span>
+    </a>
+    <a id="android-btn" class="btn btn-store is-soon" aria-disabled="true"
+       data-href="https://play.google.com/store/apps/details?id=com.luckypenny.app">
+      <span class="store-label" data-live="Get it on Google Play">Google Play · coming soon</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      // Flip to true when the App Store / Play listings are live (same switch
+      // as connect/index.html).
+      var STORES_LIVE = false;
+
+      // Read the payload, then take it out of the address bar and history.
+      var fragment = window.location.hash.replace(/^#/, '');
+      if (fragment) {
+        history.replaceState(null, '', window.location.pathname);
+      }
+
+      var heading = document.getElementById('heading');
+      var subtitle = document.getElementById('subtitle');
+      var openBtn = document.getElementById('open-btn');
+      var copyBtn = document.getElementById('copy-btn');
+      var copied = document.getElementById('copied');
+
+      var single = /^z=[A-Za-z0-9_-]+$/.test(fragment);
+      var part = /^p=[A-Za-z0-9_-]+\.(\d+)\.(\d+)\.[A-Za-z0-9_-]+$/.exec(fragment);
+
+      if (single) {
+        // The app's own address for the same code: opens it where Universal
+        // Links did not (the app was installed after the link was opened).
+        openBtn.href = 'luckypenny://c#' + fragment;
+        openBtn.classList.remove('hidden');
+        copyBtn.classList.remove('hidden');
+        var full = 'https://gg-241.github.io/SmartPenny-Website/c/#' + fragment;
+        copyBtn.addEventListener('click', function () {
+          var done = function () { copied.classList.remove('hidden'); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(full).then(done, function () {});
+          }
+        });
+      } else if (part) {
+        heading.textContent = 'Code ' + part[1] + ' of ' + part[2];
+        subtitle.textContent =
+          'This is one of several codes shown in turn. Scan them with the ' +
+          'scanner in Lucky Penny (Scan), not with the camera.';
+      } else {
+        heading.textContent = 'This link is incomplete';
+        subtitle.textContent =
+          'Ask for the code again, or scan it with the scanner in Lucky Penny.';
+      }
+
+      if (STORES_LIVE) {
+        ['ios-btn', 'android-btn'].forEach(function (id) {
+          var a = document.getElementById(id);
+          a.href = a.getAttribute('data-href');
+          a.classList.remove('is-soon');
+          a.removeAttribute('aria-disabled');
+          var label = a.querySelector('.store-label');
+          label.textContent = label.getAttribute('data-live');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
